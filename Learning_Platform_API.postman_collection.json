@@ -1,0 +1,1097 @@
+{
+	"info": {
+		"_postman_id": "learning-platform-api",
+		"name": "Learning Platform API",
+		"description": "Полная коллекция API запросов для учебной платформы\n\n⚠️ ВАЖНО: Порядок выполнения запросов\n\nДля успешного тестирования API выполните запросы в следующем порядке:\n\n1. СОЗДАНИЕ БАЗОВЫХ СУЩНОСТЕЙ:\n   - Users → Create User (Teacher) → сохраните userId в переменную {{teacherId}}\n   - Users → Create User (Student) → сохраните userId в переменную {{studentId}}\n   - Categories → Create Category → сохраните categoryId в переменную {{categoryId}}\n\n2. СОЗДАНИЕ КУРСА:\n   - Courses → Create Course → сохраните courseId в переменную {{courseId}}\n   - Modules → Create Module → сохраните moduleId в переменную {{moduleId}}\n   - Lessons → Create Lesson → сохраните lessonId в переменную {{lessonId}}\n\n3. СОЗДАНИЕ ЗАВИСИМЫХ СУЩНОСТЕЙ:\n   - Assignments → Create Assignment (требует lessonId)\n   - Quizzes → Create Quiz (требует moduleId)\n   - Enrollments → Enroll Student to Course (требует courseId и studentId)\n   - Reviews → Create Review (требует courseId и studentId)\n\n📝 ПРИМЕЧАНИЕ: Если вы используете DataInitializer, некоторые данные могут быть уже созданы автоматически при запуске приложения. В этом случае можно использовать существующие ID или сначала получить список сущностей через GET запросы.\n\n💡 СОВЕТ: После выполнения POST запросов, скопируйте ID из ответа и обновите соответствующие переменные коллекции для использования в последующих запросах.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Create User (Teacher)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Иван Петров\",\n    \"email\": \"ivan.petrov@example.com\",\n    \"role\": \"TEACHER\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create User (Student)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Анна Сидорова\",\n    \"email\": \"anna.sidorova@example.com\",\n    \"role\": \"STUDENT\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/users",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Users by Role (STUDENT)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/users?role=STUDENT",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users"],
+							"query": [
+								{
+									"key": "role",
+									"value": "STUDENT"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Users by Role (TEACHER)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/users?role=TEACHER",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users"],
+							"query": [
+								{
+									"key": "role",
+									"value": "TEACHER"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Иван Петров (обновлено)\",\n    \"email\": \"ivan.petrov.new@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Categories",
+			"item": [
+				{
+					"name": "Create Category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Программирование\",\n    \"description\": \"Курсы по программированию и разработке ПО\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "categories"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Categories",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "categories"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Category by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/categories/{{categoryId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "categories", "{{categoryId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Category",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Программирование (обновлено)\",\n    \"description\": \"Обновленное описание категории\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/categories/{{categoryId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "categories", "{{categoryId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Category",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/api/categories/{{categoryId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "categories", "{{categoryId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Courses",
+			"item": [
+				{
+					"name": "Create Course",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Введение в Spring Boot\",\n    \"description\": \"Курс по основам разработки на Spring Boot\",\n    \"categoryId\": {{categoryId}},\n    \"teacherId\": {{teacherId}}\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/courses",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "courses"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Courses",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/courses",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "courses"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Courses by Category",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/courses?categoryId={{categoryId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "courses"],
+							"query": [
+								{
+									"key": "categoryId",
+									"value": "{{categoryId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Courses by Teacher",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/courses?teacherId={{teacherId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "courses"],
+							"query": [
+								{
+									"key": "teacherId",
+									"value": "{{teacherId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Course by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/courses/{{courseId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "courses", "{{courseId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Course with Modules",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/courses/{{courseId}}?withModules=true",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "courses", "{{courseId}}"],
+							"query": [
+								{
+									"key": "withModules",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Course with Full Structure",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/courses/{{courseId}}?fullStructure=true",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "courses", "{{courseId}}"],
+							"query": [
+								{
+									"key": "fullStructure",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Course",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Введение в Spring Boot (обновлено)\",\n    \"description\": \"Обновленное описание курса\",\n    \"categoryId\": {{categoryId}}\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/courses/{{courseId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "courses", "{{courseId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Course",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/api/courses/{{courseId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "courses", "{{courseId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Enrollments",
+			"item": [
+				{
+					"name": "Enroll Student to Course",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"courseId\": {{courseId}},\n    \"studentId\": {{studentId}}\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/enrollments",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "enrollments"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Enrollments by Student",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/enrollments/student/{{studentId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "enrollments", "student", "{{studentId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Enrollments by Course",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/enrollments/course/{{courseId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "enrollments", "course", "{{courseId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Enrollment Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"COMPLETED\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/enrollments/{{enrollmentId}}/status",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "enrollments", "{{enrollmentId}}", "status"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unenroll Student",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/api/enrollments?courseId={{courseId}}&studentId={{studentId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "enrollments"],
+							"query": [
+								{
+									"key": "courseId",
+									"value": "{{courseId}}"
+								},
+								{
+									"key": "studentId",
+									"value": "{{studentId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Modules",
+			"item": [
+				{
+					"name": "Create Module",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"courseId\": {{courseId}},\n    \"title\": \"Модуль 1: Введение\",\n    \"description\": \"Введение в Spring Boot\",\n    \"orderIndex\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/modules",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "modules"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Module by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/modules/{{moduleId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "modules", "{{moduleId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Modules by Course",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/modules/course/{{courseId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "modules", "course", "{{courseId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Module",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Модуль 1: Введение (обновлено)\",\n    \"description\": \"Обновленное описание модуля\",\n    \"orderIndex\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/modules/{{moduleId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "modules", "{{moduleId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Module",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/api/modules/{{moduleId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "modules", "{{moduleId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Lessons",
+			"item": [
+				{
+					"name": "Create Lesson",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"moduleId\": {{moduleId}},\n    \"title\": \"Урок 1: Основы Spring Boot\",\n    \"content\": \"В этом уроке мы изучим основы Spring Boot...\",\n    \"videoUrl\": \"https://example.com/video/lesson1\",\n    \"orderIndex\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/lessons",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "lessons"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Lesson by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/lessons/{{lessonId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "lessons", "{{lessonId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Lessons by Module",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/lessons/module/{{moduleId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "lessons", "module", "{{moduleId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Lesson",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Урок 1: Основы Spring Boot (обновлено)\",\n    \"content\": \"Обновленное содержание урока...\",\n    \"videoUrl\": \"https://example.com/video/lesson1-updated\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/lessons/{{lessonId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "lessons", "{{lessonId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Lesson",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/api/lessons/{{lessonId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "lessons", "{{lessonId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Assignments",
+			"item": [
+				{
+					"name": "Create Assignment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"lessonId\": {{lessonId}},\n    \"title\": \"Домашнее задание 1\",\n    \"description\": \"Создайте простое Spring Boot приложение\",\n    \"dueDate\": \"2024-12-31T23:59:59\",\n    \"maxScore\": 100\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/assignments",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "assignments"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Assignment by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/assignments/{{assignmentId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "assignments", "{{assignmentId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Assignment with Submissions",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/assignments/{{assignmentId}}?withSubmissions=true",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "assignments", "{{assignmentId}}"],
+							"query": [
+								{
+									"key": "withSubmissions",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Assignments by Lesson",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/assignments/lesson/{{lessonId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "assignments", "lesson", "{{lessonId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Assignment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"studentId\": {{studentId}},\n    \"content\": \"Я создал Spring Boot приложение с базовой конфигурацией...\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/assignments/{{assignmentId}}/submit",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "assignments", "{{assignmentId}}", "submit"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Submissions by Assignment",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/assignments/{{assignmentId}}/submissions",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "assignments", "{{assignmentId}}", "submissions"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Grade Submission",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"score\": 95,\n    \"feedback\": \"Отличная работа! Код хорошо структурирован.\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/assignments/submissions/{{submissionId}}/grade",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "assignments", "submissions", "{{submissionId}}", "grade"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Quizzes",
+			"item": [
+				{
+					"name": "Create Quiz",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"moduleId\": {{moduleId}},\n    \"title\": \"Тест по Spring Boot\",\n    \"description\": \"Проверьте свои знания Spring Boot\",\n    \"timeLimit\": 30\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/quizzes",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "quizzes"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Question to Quiz",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"Что такое Spring Boot?\",\n    \"type\": \"MULTIPLE_CHOICE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/quizzes/{{quizId}}/questions",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "quizzes", "{{quizId}}", "questions"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Answer Option to Question",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"Фреймворк для разработки Java приложений\",\n    \"isCorrect\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/quizzes/questions/{{questionId}}/options",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "quizzes", "questions", "{{questionId}}", "options"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Quiz with Questions",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/quizzes/{{quizId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "quizzes", "{{quizId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Questions by Quiz",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/quizzes/{{quizId}}/questions",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "quizzes", "{{quizId}}", "questions"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Answer Options by Question",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/quizzes/questions/{{questionId}}/options",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "quizzes", "questions", "{{questionId}}", "options"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Take Quiz",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"studentId\": {{studentId}},\n    \"answers\": {\n        \"1\": [2],\n        \"2\": [1, 3]\n    }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/quizzes/{{quizId}}/take",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "quizzes", "{{quizId}}", "take"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Quiz Submissions",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/quizzes/{{quizId}}/submissions",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "quizzes", "{{quizId}}", "submissions"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Student Quiz Submissions",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/quizzes/students/{{studentId}}/submissions",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "quizzes", "students", "{{studentId}}", "submissions"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reviews",
+			"item": [
+				{
+					"name": "Create Review",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"courseId\": {{courseId}},\n    \"studentId\": {{studentId}},\n    \"rating\": 5,\n    \"comment\": \"Отличный курс! Очень информативно и структурировано.\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/reviews",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "reviews"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Reviews by Course",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/reviews/course/{{courseId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "reviews", "course", "{{courseId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Reviews by Student",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/reviews/student/{{studentId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "reviews", "student", "{{studentId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Review",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"rating\": 4,\n    \"comment\": \"Хороший курс, но можно добавить больше практических заданий.\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/reviews/{{reviewId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "reviews", "{{reviewId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Review",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/api/reviews/{{reviewId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "reviews", "{{reviewId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8089",
+			"type": "string"
+		},
+		{
+			"key": "userId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "teacherId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "studentId",
+			"value": "3",
+			"type": "string",
+			"description": "ID студента. В DataInitializer: student1=3, student2=4"
+		},
+		{
+			"key": "categoryId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "courseId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "moduleId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "lessonId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "assignmentId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "submissionId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "quizId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "questionId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "enrollmentId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "reviewId",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}
+
